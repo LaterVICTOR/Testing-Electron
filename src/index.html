@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Te shippeamos!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: repeating-linear-gradient(
+        45deg,
+        #fce7f3,
+        #fce7f3 20px,
+        #fbcfe8 20px,
+        #fbcfe8 40px
+      );
+    }
+
+    @keyframes spin-heart {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .spin-heart {
+      animation: spin-heart 1.2s linear infinite;
+    }
+  </style>
+</head>
+<body class="text-pink-700 relative">
+
+  <!-- Preloader (visible al inicio y cuando responde) -->
+  <div id="preloader" class="fixed inset-0 flex flex-col items-center justify-center bg-pink-100 z-50 text-center">
+    <div class="text-6xl spin-heart">💖</div>
+    <p class="mt-4 text-xl font-semibold">Cargando amor...</p>
+  </div>
+
+  <!-- Contenido principal (oculto al inicio) -->
+  <main id="main-content" class="hidden flex items-center justify-center min-h-screen">
+    <section class="bg-white bg-opacity-80 p-10 rounded-lg shadow-2xl text-center max-w-md">
+      <div class="text-6xl animate-bounce mb-4">💖</div>
+      <h1 class="text-3xl font-bold mb-2">¡Alerta de ship!</h1>
+      <p class="text-xl mb-6">
+        Estamos <span class="font-bold text-pink-600">shippeando</span> a 
+        <span class="font-bold text-pink-600">Checa</span> con 
+        <span class="font-bold text-pink-600">Michel</span> 😏
+      </p>
+
+      <!-- Botón inicial -->
+      <button id="likeButton" class="mt-4 px-6 py-2 bg-pink-500 text-white rounded-full shadow-md hover:bg-pink-600 transition duration-300">
+        ¿Te gusta este ship? ❤️
+      </button>
+
+      <!-- Contenedor para opciones Sí / No -->
+      <div id="options" class="mt-4 hidden space-x-4">
+        <button id="yesButton" class="px-6 py-2 bg-green-500 text-white rounded-full shadow-md hover:bg-green-600 transition duration-300">
+          Sí
+        </button>
+        <button id="noButton" class="px-6 py-2 bg-red-500 text-white rounded-full shadow-md hover:bg-red-600 transition duration-300">
+          No
+        </button>
+      </div>
+
+      <!-- Mensaje de respuesta -->
+      <p id="responseMessage" class="mt-4 text-pink-700 font-semibold"></p>
+
+      <div class="mt-6 text-2xl animate-pulse">💘💞💘</div>
+    </section>
+  </main>
+
+  <!-- Texto fijo abajo derecha SIEMPRE visible -->
+  <div id="footerCredit" class="fixed bottom-2 right-2 text-pink-600 text-sm select-none opacity-70">
+    Programando por vic.dic54
+  </div>
+ <script>
+     const preloader = document.getElementById('preloader');
+    const mainContent = document.getElementById('main-content');
+    const likeButton = document.getElementById('likeButton');
+    const optionsDiv = document.getElementById('options');
+    const yesButton = document.getElementById('yesButton');
+    const noButton = document.getElementById('noButton');
+    const responseMessage = document.getElementById('responseMessage');
+
+    // Función para mostrar el loader y ocultar el contenido principal
+    function showPreloader() {
+      preloader.classList.remove('hidden');
+      mainContent.classList.add('hidden');
+    }
+
+    // Función para ocultar el loader y mostrar el contenido principal
+    function hidePreloader() {
+      preloader.classList.add('hidden');
+      mainContent.classList.remove('hidden');
+    }
+
+    // Inicial: mostrar loader 3s y luego contenido principal
+    window.addEventListener('load', () => {
+      showPreloader();
+      setTimeout(() => {
+        hidePreloader();
+      }, 3000);
+    });
+
+    // Botón para mostrar opciones Sí / No
+    likeButton.addEventListener('click', () => {
+      likeButton.classList.add('hidden');
+      optionsDiv.classList.remove('hidden');
+      responseMessage.textContent = '';
+    });
+
+    // Función para manejar la respuesta del usuario
+    function handleAnswer(answer) {
+      optionsDiv.classList.add('hidden');
+      responseMessage.textContent = `Gracias por tu opinión: "${answer}" ❤️`;
+
+      // Mostrar mensaje 5 segundos, luego loader 3 segundos, luego reiniciar formulario
+      setTimeout(() => {
+        showPreloader();
+
+        setTimeout(() => {
+          hidePreloader();
+          responseMessage.textContent = '';
+          likeButton.classList.remove('hidden');
+          optionsDiv.classList.add('hidden');
+        }, 3000);
+
+      }, 5000);
+    }
+
+    yesButton.addEventListener('click', () => handleAnswer('Sí'));
+    noButton.addEventListener('click', () => handleAnswer('No'));
+ </script>
+</body>
+</html>

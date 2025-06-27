@@ -1,0 +1,53 @@
+{
+    "name": "Testing-Program",
+    "preductname": "Testing Program",
+    "version": "1.0.0",
+    "description": "Desarrolado por @LaterVICTOR",
+    "main": "src/index.js",
+    "url": "https://launcher-xserver.latervictor.dev/",
+    "author": {
+        "name": "LaterVICTOR",
+        "email": "latervictormc@gmail.com",
+        "url": "https://github.com/LaterVICTOR"
+    },
+    "scripts": {
+        "start": "electron-forge start",
+        "make": "electron-forge make",
+        "icon": "node build.js --icon=https://launcher-xserver.latervictor.dev/icon.png"
+    },
+    "license": "CCANC",
+    "nodemonConfig": {
+        "ext": "js,html,css",
+        "ignore": "**/test"
+    },
+    "dependencies": {
+        "discord-rpc": "^4.0.1",
+        "electron-squirrel-startup": "^1.0.1",
+        "electron-updater": "^6.1.4",
+        "node-bdd": "^2.0.3",
+        "node-fetch": "^2.7.0",
+        "path": "^0.12.7",
+        "xml-js": "^1.6.11"
+    },
+    "devDependencies": {
+        "@electron-forge/cli": "^7.8.1",
+        "@electron-forge/maker-deb": "^7.8.1",
+        "@electron-forge/maker-rpm": "^7.8.1",
+        "@electron-forge/maker-squirrel": "^7.8.1",
+        "@electron-forge/maker-zip": "^7.8.1",
+        "@electron-forge/plugin-auto-unpack-natives": "^7.8.1",
+        "@electron-forge/plugin-fuses": "^7.8.1",
+        "@electron/fuses": "^1.8.0",
+        "cross-env": "^7.0.3",
+        "electron": "^27.0.4",
+        "electron-builder": "^24.6.4",
+        "javascript-obfuscator": "^4.1.0",
+        "jimp": "^0.22.10",
+        "nodemon": "^3.0.1",
+        "png2icons": "^2.0.1"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+git@github.com:LaterVICTOR/Testing-Electron.git"
+    }
+}
